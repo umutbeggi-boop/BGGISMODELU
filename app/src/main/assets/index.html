@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>BGG IS MODELI</title>
+<meta name="claude:search" content="BGG IS MODELI: grafik tasarımcı ve teknik ressamlar için iş arama aracı. Konumuna göre 8 km çevrede ambalaj, matbaa ve tasarım alanında eleman arayan ilanları ve firmaları bulmak için LinkedIn, Indeed, Kariyer.net, Google ve harita aramalarını tek dokunuşla açar. Mühendislik çizim kâğıdı görünümünde.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Sans+Condensed:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f2;--ink:#1d2a33;--mute:#5b6b75;--line:#c9d3cf;--card:#fff;--cut:#d6232a;--crease:#1a9a55;--grid:rgba(29,42,51,.06);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080d10;--ink:#e6eeea;--mute:#93a5ad;--line:#2b3b43;--card:#16222a;--cut:#ff5a60;--crease:#3fd488;--grid:rgba(230,238,234,.06)}}
+:root[data-theme="dark"]{--bg:#080d10;--ink:#e6eeea;--mute:#93a5ad;--line:#2b3b43;--card:#16222a;--cut:#ff5a60;--crease:#3fd488;--grid:rgba(230,238,234,.06)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Condensed",system-ui,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font:800 34px/1.05 Archivo,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.5px}
+p.lead{margin:0 0 18px;color:var(--mute)}
+.radar{display:block;margin:8px auto 14px;width:min(100%,300px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input[type=text]{width:100%;padding:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;border-radius:2px}
+button{font:600 15px Archivo,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;border-radius:2px}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--crease);outline-offset:2px}
+.chip{padding:8px 11px;font-weight:400;border-style:dashed}
+.chip[aria-pressed=true]{border-style:solid;background:var(--ink);color:var(--bg)}
+#status{min-height:1.5em;color:var(--mute);margin:6px 0 0}
+h2{font:800 18px Archivo,system-ui,sans-serif;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--cut)}
+h2.g{border-color:var(--crease)}
+ul{list-style:none;margin:0;padding:0}
+li a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 12px;margin-bottom:8px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--cut);color:var(--ink);text-decoration:none}
+li.m a{border-left-color:var(--crease)}
+li a small{display:block;color:var(--mute);font-size:13px}
+li a b{font:600 16px Archivo,system-ui,sans-serif}
+textarea{width:100%;min-height:150px;padding:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;border-radius:2px;resize:vertical}
+.send{display:block;text-align:center;padding:13px;margin-top:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Archivo,system-ui,sans-serif;text-decoration:none;border-radius:2px}
+.send.alt{background:var(--card);color:var(--ink)}
+.f{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--crease);padding:12px;margin-bottom:8px}
+.f label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600}
+.f label small{display:block;font-weight:400;color:var(--mute)}
+.f input{width:20px;height:20px;margin-top:2px;accent-color:var(--crease)}
+.f .acts{display:flex;gap:8px;margin:10px 0 0 30px;flex-wrap:wrap}
+.f .acts a{display:inline-block;margin:0;padding:8px 12px;background:var(--card);border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:600 14px Archivo,system-ui,sans-serif}
+details{margin-bottom:10px;border:1.5px solid var(--ink)}
+summary{cursor:pointer;padding:12px;font:800 17px Archivo,system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px}
+details[open]>summary::after{content:"−"}
+details[open]>summary{border-bottom:2px solid var(--crease)}
+details ul{padding:10px 10px 2px}
+@keyframes tara{to{transform:rotate(360deg)}}
+.sweep{transform-origin:150px 150px;animation:tara 4s linear infinite}
+@media (prefers-reduced-motion:reduce){.sweep{animation:none}}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.2}
+:root[data-theme="dark"] #rain{opacity:.45}
+#tema{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:5;padding:8px 12px}
+main{position:relative;z-index:1}
+#mdd{margin:8px 0 12px}
+#mdd .g2{margin:8px 10px;border:1px solid var(--line)}
+#mdd .g2>summary{font:600 14px Archivo,system-ui,sans-serif;padding:9px 10px}
+#mdd .g2>summary::after{font-size:18px}
+#mdd .g2[open]>summary{border-bottom:1px solid var(--crease)}
+#mlist{padding-bottom:8px;max-height:60vh;overflow-y:auto}
+.opt{display:flex;gap:10px;align-items:center;margin:0;padding:10px;font-weight:400;border-top:1px dashed var(--line);cursor:pointer}
+.opt:first-of-type{border-top:0}
+.opt input{width:18px;height:18px;margin:0;accent-color:var(--crease);flex:none}
+.addkw{margin:8px 10px;width:calc(100% - 20px)}
+.sel{width:100%;padding:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;border-radius:2px}
+.sel:disabled{opacity:.55}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+</head>
+<body>
+<button id="tema" type="button" aria-label="Gece ve gündüz modu"></button>
+<main>
+<h1>BGG IS MODELI</h1>
+<p class="lead">Çevrendeki 8 km içinde eleman arayan grafik, teknik çizim ve ambalaj ilanlarını tek dokunuşla aç.</p>
+
+<svg class="radar" viewBox="0 0 300 300" role="img" aria-label="8 kilometre yarıçaplı arama alanı">
+<defs><clipPath id="rc"><circle cx="150" cy="150" r="140"/></clipPath></defs>
+<g id="map" clip-path="url(#rc)"></g>
+<g fill="none" stroke="currentColor" style="color:var(--mute)" stroke-width="1">
+<circle cx="150" cy="150" r="140" stroke="var(--cut)" stroke-width="2.5"/>
+<circle cx="150" cy="150" r="70" stroke-dasharray="6 5"/>
+<path d="M10 150H290M150 10V290" stroke="var(--crease)" stroke-dasharray="10 4 2 4"/>
+</g>
+<g class="sweep" fill="var(--crease)">
+<path d="M150 150L150 10A140 140 0 0 0 102.1 18.45Z" opacity=".42"/>
+<path d="M150 150L102.1 18.45A140 140 0 0 0 60 42.8Z" opacity=".28"/>
+<path d="M150 150L60 42.8A140 140 0 0 0 28.8 80Z" opacity=".16"/>
+<path d="M150 150L28.8 80A140 140 0 0 0 12.1 125.7Z" opacity=".07"/>
+<path d="M150 150L150 10" stroke="var(--crease)" stroke-width="2.5" fill="none"/>
+</g>
+<circle cx="150" cy="150" r="5" fill="var(--ink)"/>
+<g id="blips"></g>
+<g font-family="Archivo,sans-serif" font-size="13" fill="var(--ink)" font-weight="600" stroke="var(--bg)" stroke-width="3" paint-order="stroke">
+<text x="156" y="144">sen</text><text x="156" y="82" fill="var(--mute)">4 km</text><text x="156" y="22">8 km</text>
+</g>
+<text id="attr" x="298" y="298" text-anchor="end" font-family="Archivo,sans-serif" font-size="7" fill="var(--mute)"></text>
+</svg>
+
+<button type="button" id="mapT" style="display:block;margin:0 auto 12px;padding:8px 12px;font-weight:400;border-style:dashed"></button>
+<button class="main" id="loc" type="button">Konumumu kullan</button>
+<p id="status" role="status"></p>
+<label for="ilce">İlçe / şehir</label>
+<select id="ilce" class="sel"><option value="">İlçe seç</option><option value="__diger">Başka şehir / ilçe (elle yaz)</option></select>
+<input type="text" id="city" hidden placeholder="örn. Çankaya, Ankara" autocomplete="address-level2" aria-label="Şehir veya ilçe">
+<label for="mah">Mahalle</label>
+<select id="mah" class="sel" disabled><option value="">Önce ilçe seç</option></select>
+<label for="koor">Koordinat (isteğe bağlı)</label>
+<input type="text" id="koor" inputmode="decimal" autocomplete="off" placeholder="Haritalar’dan kopyala: 41.03228, 28.62684">
+<p class="note" style="margin:6px 0 0">Google Haritalar’da bulunduğun yere uzun bas, üstte çıkan sayıları kopyalayıp buraya yapıştır. Konum izni gerekmez.</p>
+
+<label for="kwq">Aranan iş</label>
+<input type="text" id="kwq" placeholder="Anahtar kelime ile ara (örn. ofset, kalıp, autocad)" autocomplete="off" enterkeyhint="done">
+<div class="row" id="picked" style="margin-top:10px"></div>
+<details id="mdd">
+<summary id="msum">Meslekler</summary>
+<div id="mlist"></div>
+</details>
+
+<h2>İlan siteleri</h2>
+<ul id="jobs"></ul>
+<h2 class="g">Doğrudan firmalar (haritada 8 km)</h2>
+<ul id="maps"></ul>
+
+<h2 class="g">Firmalar (tüm sektörler)</h2>
+<div class="row" id="secs"></div>
+<div class="row"><button type="button" id="onlySel" aria-pressed="false">Sadece seçtiklerim</button></div>
+<div id="firms"></div>
+<p class="note" id="firmNote">Liste Google Haritalar’dan derlenmiş bir örnektir; sayfa canlı arama yapmaz. “İş ilanı”, Kariyer.net ve LinkedIn düğmeleri firma adıyla ilan araması açar; ilan yoksa boş dönebilir, o zaman Ara ya da WhatsApp ile sor. Konumunu kullanırsan yalnızca 8 km içindekiler yakın sırayla görünür.</p>
+
+<h2>CV gönder</h2>
+<label for="cvName">Ad soyad</label><input type="text" id="cvName" autocomplete="name">
+<label for="cvPhone">Telefon</label><input type="text" id="cvPhone" autocomplete="tel">
+<label for="cvLink">CV / portfolyo bağlantısı</label><input type="text" id="cvLink" placeholder="Drive, Behance veya kendi sitenin linki">
+<label for="cvMails">Firma e-postaları (virgül veya satırla ayır)</label><textarea id="cvMails" style="min-height:80px" placeholder="ik@firma1.com, info@firma2.com"></textarea>
+<label for="cvMsg">Mesaj</label><textarea id="cvMsg"></textarea>
+<a class="send" id="mailto" href="#">Mail uygulamasında aç</a>
+<a class="send alt" id="gmail" href="#" target="_blank" rel="noopener">Gmail’de aç</a>
+<p id="cvStatus" class="note"></p>
+
+<p class="note">LinkedIn mesafeyi mil olarak alır; 5 mil yaklaşık 8 km eder. Indeed için en yakın seçenek 10 km’dir. Kariyer.net ve diğer sitelerde mesafe filtresi yoktur; ilçe adıyla aranır. Konum izni bu sayfada verilmezse ilçeyi elle yaz.</p>
+</main>
+
+<script>
+var PROF=[["Grafik ve tasarım",["grafik tasarımcı","ambalaj tasarımcısı","matbaa grafiker","dtp operatörü","etiket tasarımcısı","reklam tasarımcısı","illustrator operatörü","3d tasarımcı"]],
+["Teknik çizim",["teknik ressam","bıçak izi","kalıp hazırlama","autocad çizer","cad operatörü"]],
+["Matbaa ve üretim",["ofset baskı operatörü","dijital baskı operatörü","plotter operatörü","kesim operatörü","kutu yapıştırma operatörü","kalite kontrol elemanı"]],
+["Ofis ve satış",["üretim planlama elemanı","ambalaj satış temsilcisi","matbaa müşteri temsilcisi"]]];
+var KW=[];var gopen={};var locHint="";var mapKey="";var mapOn=true;try{mapOn=localStorage.getItem("isradari-map")!=="0"}catch(x){}
+var sel={"grafik tasarımcı":1,"teknik ressam":1,"ambalaj tasarımcısı":1};
+var pos=null;
+var $=function(i){return document.getElementById(i)};
+function lc(t){return t.toLocaleLowerCase("tr").trim()}
+function chips(){var c=$("picked");c.innerHTML="";var ks=q();
+ks.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=k+" ✕";b.setAttribute("aria-pressed","true");b.setAttribute("aria-label",k+" seçimini kaldır");b.onclick=function(){sel[k]=false;buildList();render()};c.appendChild(b)});
+$("msum").textContent="Meslekler ("+ks.length+" seçili)"}
+function addKw(v){v=lc(v);if(!v)return;var known=KW.indexOf(v)>=0||PROF.some(function(g){return g[1].indexOf(v)>=0});if(!known)KW.push(v);sel[v]=1;$("kwq").value="";buildList();render()}
+function buildList(){
+var box=$("mlist"),qv=lc($("kwq").value),shown=0;box.innerHTML="";
+var groups=PROF.slice();if(KW.length)groups.push(["Eklediklerim",KW]);
+groups.forEach(function(g){
+var items=g[1].filter(function(k){return !qv||lc(k).indexOf(qv)>=0});if(!items.length)return;shown+=items.length;
+var d=document.createElement("details");d.className="g2";
+var has=items.some(function(k){return sel[k]});
+d.open=qv?true:(gopen[g[0]]!==undefined?gopen[g[0]]:has);
+d.ontoggle=function(){if(!qv)gopen[g[0]]=d.open};
+var sm=document.createElement("summary");sm.textContent=g[0]+" ("+items.length+")";d.appendChild(sm);
+items.forEach(function(k){var lb=document.createElement("label");lb.className="opt";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!sel[k];
+cb.onchange=function(){sel[k]=cb.checked;render()};
+var sp=document.createElement("span");sp.textContent=k;lb.appendChild(cb);lb.appendChild(sp);d.appendChild(lb)});
+box.appendChild(d)});
+var exact=qv&&groups.some(function(g){return g[1].some(function(k){return lc(k)===qv})});
+if(qv&&!exact){var b=document.createElement("button");b.type="button";b.className="main addkw";b.textContent="“"+$("kwq").value.trim()+"” kelimesini ekle ve ara";b.onclick=function(){addKw($("kwq").value)};box.appendChild(b)}
+if(qv&&!shown){var n=document.createElement("p");n.className="note";n.style.margin="10px";n.textContent="Listede eşleşme yok.";box.insertBefore(n,box.firstChild)}
+}
+function q(){return Object.keys(sel).filter(function(k){return sel[k]})}
+function e(s){return encodeURIComponent(s)}
+function item(ul,title,sub,href,m){var li=document.createElement("li");if(m)li.className="m";var a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener";a.innerHTML="<span><b></b><small></small></span><span aria-hidden='true'>↗</span>";a.querySelector("b").textContent=title;a.querySelector("small").textContent=sub;li.appendChild(a);ul.appendChild(li)}
+function render(){
+chips();
+var city=$("city").value.trim(),ks=q(),kw=ks.join(" OR "),kwOne=ks.length?ks.join(" "):"grafik tasarımcı";
+var j=$("jobs"),m=$("maps");j.innerHTML="";m.innerHTML="";
+if(!ks.length){j.innerHTML="<li class='note'>En az bir pozisyon seç.</li>";return}
+var place=city||"Türkiye";
+item(j,"LinkedIn","8 km (5 mil) · "+place,"https://www.linkedin.com/jobs/search/?keywords="+e(kw)+"&location="+e(place)+"&distance=5&sortBy=DD");
+item(j,"Indeed","10 km · "+place,"https://tr.indeed.com/jobs?q="+e(kw)+"&l="+e(place)+"&radius=10&sort=date");
+item(j,"Kariyer.net","Anahtar kelime: "+kwOne,"https://www.kariyer.net/is-ilanlari?kw="+e(kwOne+(city?" "+city:"")));
+item(j,"Google iş ilanları","En yeni ilanlar","https://www.google.com/search?q="+e(kwOne+" iş ilanı "+city)+"&ibp=htl;jobs");
+item(j,"Eleman.net","Anahtar kelime: "+kwOne,"https://www.eleman.net/is-ilanlari?aranan="+e(kwOne));
+var base=function(t){return pos?"https://www.google.com/maps/search/"+e(t+(locHint?" "+locHint:""))+"/@"+pos.lat+","+pos.lng+",13z":"https://www.google.com/maps/search/"+e(t+" "+city)};
+if(!pos&&!city){m.innerHTML="<li class='note'>Konumunu kullan ya da ilçe yaz.</li>";return}
+["matbaa","ambalaj fabrikası","oluklu mukavva kutu üretim","reklam ajansı","tabela ve dijital baskı"].forEach(function(t){item(m,t,pos?"Konumuna göre, yaklaşık 8 km":city,base(t),true)});
+}
+$("loc").onclick=function(){
+var s=$("status");
+if(!navigator.geolocation){s.textContent="Bu cihaz konumu desteklemiyor. İlçeni elle yaz.";return}
+s.textContent="Konum alınıyor…";
+navigator.geolocation.getCurrentPosition(function(p){pos={lat:p.coords.latitude.toFixed(5),lng:p.coords.longitude.toFixed(5)};$("ilce").value="";$("koor").value="";fillMah();$("city").hidden=true;$("city").value="";locHint="";try{localStorage.setItem("isradari-ilce","")}catch(x){}s.textContent="Konum alındı. Harita bağlantıları 8 km çevreni gösterir.";render()},
+function(){s.textContent="Konum izni verilmedi. Aşağıdan mahaleni seç, ilçeni yaz ya da koordinat yapıştır.";},{enableHighAccuracy:true,timeout:10000})};
+$("city").oninput=render;
+$("kwq").oninput=function(){if(this.value.trim())$("mdd").open=true;buildList()};
+$("kwq").onkeydown=function(ev){if(ev.key==="Enter"){ev.preventDefault();addKw(this.value)}};
+$("city").addEventListener("change",function(){try{localStorage.setItem("isradari-city",this.value)}catch(x){}});
+var F=[["Serpak Ambalaj","Ambalaj","902128864741",41.03228,28.62684],["Gürsa Ambalaj","Ambalaj","902125949435",41.04701,28.65343],["Safira Ambalaj","Ambalaj","902128551030",41.06154,28.64147],["Mizan Oluklu Mukavva","Ambalaj","902128865850",41.03636,28.62809],["Oluklu Mukavva San. Tic.","Ambalaj","902126729778",41.05278,28.65276],["TM Oluklu Mukavva","Ambalaj","905416858686",41.05698,28.63852],["1K Oluklu Mukavva","Ambalaj","905436766726",41.03519,28.63879],["Gampaş Packaging","Ambalaj","902124234020",41.01185,28.68024],["Huhtamaki Flexibles","Ambalaj","902126220622",41.07618,28.64798],
+["İmak Ofset","Matbaa / Etiket","902128001313",41.05771,28.64628],["İdeal Ofset","Matbaa / Etiket","902128792023",41.06064,28.65446],["Olcay Ofset","Matbaa / Etiket","902125659970",41.05473,28.63654],["Reslan Etiket","Matbaa / Etiket","902126240461",41.05838,28.6465],["Aktaş Etiket","Matbaa / Etiket","902125072513",41.07003,28.64498],["ESS Etiket & Ambalaj","Matbaa / Etiket","905392903529",41.06632,28.65566],["Dünya Etiket","Matbaa / Etiket","905306898821",41.02087,28.63956],["Eks Reklam & Matbaa","Matbaa / Etiket","902128542820",41.0155,28.64761],["Tutuk Reklam & Matbaa","Matbaa / Etiket","905427422302",41.04423,28.6529],["Fırsat Matbaa","Matbaa / Etiket","902128808857",41.00839,28.66564],
+["Nax Creative","Reklam / Dijital","905379510442",41.0319,28.68174],["Ajans Pusula","Reklam / Dijital","905465346303",41.01239,28.67528],["Mavzer Reklam","Reklam / Dijital","905539253475",41.03937,28.6608],["Demir Grup Bilişim","Reklam / Dijital","905439140635",41.01911,28.64936],["e-Vix Reklam Ajansı","Reklam / Dijital","905342156107",41.00773,28.68161],["İstek Yazılım","Yazılım / E-ticaret","905470552424",41.01572,28.68225],["Shoplobi","Yazılım / E-ticaret","908502208188",41.01664,28.63954],
+["Alteks Apparel","Tekstil","902126721750",41.06299,28.65071],["Akkanat Tekstil","Tekstil","902126224170",41.06422,28.6491],["Özdoku Tekstil","Tekstil","902128580444",41.08374,28.63061],["Ar-Teks Tekstil","Tekstil","902128865171",41.07692,28.62579],
+["Aras Marangoz Mobilya","Mobilya","905362131465",41.02997,28.67614],["Öz Birlik Mobilya","Mobilya","905354163905",41.04107,28.65247],["DE-KA Group Mobilya","Mobilya","905469530204",41.03784,28.67675],
+["Beraber Gıda","Gıda","902125308000",41.07167,28.62224],["Sanpa Gıda","Gıda","902126897100",41.03937,28.63478],["Detay Gıda","Gıda","902128863137",41.0399,28.62658],["Altınmarka","Gıda","902128866300",41.04121,28.62788],["Elit Food","Gıda","902122941855",41.07459,28.62549],
+["Sanplast","Plastik / Kimya","902126720600",41.05653,28.65899],["Pluskim","Plastik / Kimya","902128537641",41.05829,28.65227],["İkiz Bakalit","Plastik / Kimya","905452212440",41.05204,28.65140],["Emn Kimya Plastik","Plastik / Kimya","905392666913",41.06032,28.65435],
+["Konsept Mimarlık","Mimarlık","905372870684",41.01681,28.64646],["V.A Mimarlık","Mimarlık","905444183020",41.07252,28.63403],["Kılıçkaya Mimarlık","Mimarlık","905441359634",41.08969,28.64277],["Irmaklar Mimarlık","Mimarlık","905546640998",41.02906,28.68286],["Ayşe Tekin Mimarlık","Mimarlık","905343271645",41.01596,28.64172],
+["Ar-Eks Otomotiv","Otomotiv","902124070055",41.06019,28.63462],["Özaş Otomotiv","Otomotiv","905559683928",41.03604,28.62551],["Tamsan Oto Krom","Otomotiv","902128580023",41.05929,28.64352],["Altan Plastik (otomotiv parça)","Otomotiv","902128861717",41.05505,28.63928],["Başarı Automotive","Otomotiv","902126325966",41.05941,28.64335],["Sayılı Otomotiv","Otomotiv","902124231314",41.06899,28.63148],["Toptan Oto Yedek Parça","Otomotiv","905379170934",41.06743,28.63333],["Önder Oto Servis","Otomotiv","905334686833",41.07736,28.63715],["Karpart Otomotiv","Otomotiv","902125487878",41.06961,28.62275],["İkimiz Oto Yedek Parça","Otomotiv","902126714885",41.05168,28.64016],
+["T&T Rent A Car","Araç Kiralama","902126722700",41.05769,28.67256],["Çağdaş Rent A Car","Araç Kiralama","905350726607",41.04557,28.6745],["AK Car Rental","Araç Kiralama","908503400025",41.07175,28.65921],["Esa Rent a Car","Araç Kiralama","905442314772",41.01174,28.69636],["Ardıçlı Rent A Car","Araç Kiralama","905366069054",41.04328,28.67774],["Kar Rent A Car","Araç Kiralama","902128014336",41.02011,28.63447],["Fırat Filo","Araç Kiralama","905300734044",41.00775,28.62576],["Ziraat Filo","Araç Kiralama","908503080986",41.00943,28.65496],["Ring Filo (Cumhuriyet)","Araç Kiralama","905303063636",41.01528,28.64021],["Lider Oto Filo","Araç Kiralama","905375665570",41.01821,28.63177],["Mor Filo","Araç Kiralama","905373059667",41.01398,28.63483],
+["GKS Özel Güvenlik","Güvenlik","902128527444",41.01938,28.65342],["MEBA Özel Güvenlik","Güvenlik","902128526322",41.01833,28.64601],["Master Güvenlik","Güvenlik","902125901070",41.02128,28.63276],["Altay Güvenlik","Güvenlik","905439567867",41.03643,28.62432],["Cansav Özel Güvenlik","Güvenlik","902128532424",41.01607,28.64477],["Vural Group Güvenlik","Güvenlik","908503460112",41.02804,28.66759],["OSE Kamera Alarm","Güvenlik","905075576599",41.01338,28.64543],["Harun Kamera Alarm","Güvenlik","905386507757",41.0295,28.67509],["RMA Güvenlik","Güvenlik","905461505757",41.02269,28.69178],["NES Kamera Güvenlik","Güvenlik","905363139416",41.02389,28.67537],["FEG Teknoloji Güvenlik","Güvenlik","905524577957",41.0441,28.67088]];
+var fsec={},fonly=false,fsel={},fopen={};
+try{fsel=JSON.parse(localStorage.getItem("isradari-sel")||"{}")}catch(x){}
+function km(a,b,c,d){var r=Math.PI/180,x=(c-a)*r,y=(d-b)*r*Math.cos((a+c)/2*r);return Math.sqrt(x*x+y*y)*6371}
+function drawMap(){
+var g=$("map"),th=document.documentElement.getAttribute("data-theme")==="dark"?"dark_all":"light_all";
+var key=(pos&&mapOn)?pos.lat+","+pos.lng+th:"";if(key===mapKey)return;mapKey=key;
+g.innerHTML="";$("attr").textContent="";if(!pos||!mapOn)return;
+var NS="http://www.w3.org/2000/svg",z=12,T=Math.pow(2,z),n=256*T,la=+pos.lat,lo=+pos.lng,r=la*Math.PI/180;
+var px=(lo+180)/360*n,py=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;
+var R=8000/(156543.03392*Math.cos(r)/T),s=140/R,h=R+2;
+for(var ty=Math.floor((py-h)/256);ty<=Math.floor((py+h)/256);ty++){if(ty<0||ty>=T)continue;
+for(var tx=Math.floor((px-h)/256);tx<=Math.floor((px+h)/256);tx++){var wx=((tx%T)+T)%T;
+var im=document.createElementNS(NS,"image");
+im.setAttribute("href","https://services.arcgisonline.com/ArcGIS/rest/services/"+(th==="dark_all"?"Canvas/World_Dark_Gray_Base":"World_Street_Map")+"/MapServer/tile/"+z+"/"+ty+"/"+wx);im.setAttribute("referrerpolicy","no-referrer");
+im.setAttribute("x",(150+(tx*256-px)*s).toFixed(2));im.setAttribute("y",(150+(ty*256-py)*s).toFixed(2));
+im.setAttribute("width",(256*s+.6).toFixed(2));im.setAttribute("height",(256*s+.6).toFixed(2));g.appendChild(im)}}
+var ov=document.createElementNS(NS,"rect");ov.setAttribute("width","300");ov.setAttribute("height","300");ov.setAttribute("fill",th==="dark_all"?"#0a1014":"var(--bg)");ov.setAttribute("opacity",th==="dark_all"?".1":".1");g.appendChild(ov);
+$("attr").textContent="Esri, HERE, Garmin, © OpenStreetMap katkıda bulunanlar"}
+function drawBlips(list){var g=$("blips");g.innerHTML="";if(!pos)return;var NS="http://www.w3.org/2000/svg",la=+pos.lat,lo=+pos.lng;
+list.forEach(function(o){var f=o.f,dx=(f[4]-lo)*Math.cos(la*Math.PI/180)*111.32,dy=(f[3]-la)*110.57,x=150+dx/8*140,y=150-dy/8*140;if(Math.sqrt((x-150)*(x-150)+(y-150)*(y-150))>140)return;
+var c=document.createElementNS(NS,"circle");c.setAttribute("cx",x.toFixed(1));c.setAttribute("cy",y.toFixed(1));c.setAttribute("r",fsel[f[0]]?6:4);c.setAttribute("fill","var(--cut)");c.setAttribute("stroke","var(--bg)");c.setAttribute("stroke-width","1.5");
+var t=document.createElementNS(NS,"title");t.textContent=f[0]+" · "+o.d.toFixed(1)+" km";c.appendChild(t);g.appendChild(c)})}
+function renderFirms(){
+var secs=[];F.forEach(function(f){if(secs.indexOf(f[1])<0)secs.push(f[1])});
+var sc=$("secs");sc.innerHTML="";
+secs.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.setAttribute("aria-pressed",!!fsec[s]);b.onclick=function(){fsec[s]=!fsec[s];renderFirms()};sc.appendChild(b)});
+var anySec=secs.some(function(s){return fsec[s]});
+$("onlySel").setAttribute("aria-pressed",fonly);
+$("onlySel").className=fonly?"main":"";
+var list=F.map(function(f){return{f:f,d:pos?km(+pos.lat,+pos.lng,f[3],f[4]):null}}).filter(function(o){return(!pos||o.d<=8.5)&&(!anySec||fsec[o.f[1]])&&(!fonly||fsel[o.f[0]])});
+if(pos)list.sort(function(a,b){return a.d-b.d});
+drawBlips(list);
+var ul=$("firms");ul.innerHTML="";
+if(!list.length){ul.innerHTML="<p class='note'>Bu seçimde firma yok.</p>";return}
+var txt=window.cvBodyText||"";var boxes={},cnt={};
+list.forEach(function(o){cnt[o.f[1]]=(cnt[o.f[1]]||0)+1});
+function getBox(s){if(!boxes[s]){var d=document.createElement("details");d.open=fopen[s]!==undefined?fopen[s]:anySec;d.ontoggle=function(){fopen[s]=d.open};var sm=document.createElement("summary");sm.textContent=s+" ("+cnt[s]+")";var u=document.createElement("ul");d.appendChild(sm);d.appendChild(u);ul.appendChild(d);boxes[s]=u}return boxes[s]}
+list.forEach(function(o){var f=o.f,li=document.createElement("li");li.className="f";
+var lb=document.createElement("label");var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!fsel[f[0]];
+cb.onchange=function(){fsel[f[0]]=cb.checked;try{localStorage.setItem("isradari-sel",JSON.stringify(fsel))}catch(x){}if(fonly)renderFirms();else drawBlips(list)};
+var sp=document.createElement("span");sp.textContent=f[0];var sm=document.createElement("small");sm.textContent=f[1]+(o.d!==null?" · "+o.d.toFixed(1).replace(".",",")+" km":"");sp.appendChild(sm);
+lb.appendChild(cb);lb.appendChild(sp);li.appendChild(lb);
+var ac=document.createElement("div");ac.className="acts";
+ac.innerHTML="<a href='tel:+"+f[2]+"'>Ara</a><a target='_blank' rel='noopener' href='https://wa.me/"+f[2]+"?text="+e(txt)+"'>WhatsApp</a><a target='_blank' rel='noopener' href='https://www.google.com/maps/search/?api=1&query="+e(f[0]+" Esenyurt İstanbul")+"'>Harita</a>"
++"<a target='_blank' rel='noopener' href='https://www.google.com/search?q="+e(f[0]+" iş ilanı")+"&ibp=htl;jobs'>İş ilanı</a>"
++"<a target='_blank' rel='noopener' href='https://www.kariyer.net/is-ilanlari?kw="+e(f[0])+"'>Kariyer.net</a>"
++"<a target='_blank' rel='noopener' href='https://www.linkedin.com/jobs/search/?keywords="+e(f[0])+"&sortBy=DD'>LinkedIn</a>";
+li.appendChild(ac);getBox(f[1]).appendChild(li)})}
+$("onlySel").onclick=function(){fonly=!fonly;renderFirms()};
+var CV=["cvName","cvPhone","cvLink","cvMails","cvMsg"];
+var DEF="Merhaba,\n\nGrafik tasarım ve teknik çizim (oluklu kutu bıçak izi, ambalaj tasarımı) alanında çalışıyorum. Firmanızda uygun bir pozisyon olması durumunda değerlendirilmek isterim.\n\nCV ve portfolyo: {link}\n\nİletişim: {tel}\n\nSaygılarımla,\n{ad}";
+function cvBuild(){
+var v={};CV.forEach(function(i){v[i]=$(i).value.trim()});
+try{CV.forEach(function(i){localStorage.setItem("isradari-"+i,$(i).value)})}catch(x){}
+var body=(v.cvMsg||DEF).replace("{ad}",v.cvName).replace("{tel}",v.cvPhone).replace("{link}",v.cvLink);
+var subj="İş başvurusu – Grafik Tasarımcı / Teknik Ressam"+(v.cvName?" – "+v.cvName:"");
+var mails=v.cvMails.split(/[\s,;]+/).filter(function(s){return /^[^@]+@[^@]+\.[^@]+$/.test(s)});
+var bcc=mails.join(",");window.cvBodyText=body;if(typeof renderFirms==="function")renderFirms();
+$("mailto").href="mailto:?bcc="+e(bcc).replace(/%2C/g,",")+"&subject="+e(subj)+"&body="+e(body);
+$("gmail").href="https://mail.google.com/mail/?view=cm&fs=1&bcc="+e(bcc)+"&su="+e(subj)+"&body="+e(body);
+$("cvStatus").textContent=mails.length?mails.length+" alıcı hazır. Adresler gizli kopyaya (BCC) eklenir, firmalar birbirini görmez.":"Henüz geçerli bir e-posta adresi yok.";
+}
+try{CV.forEach(function(i){var s=localStorage.getItem("isradari-"+i);if(s!==null)$(i).value=s})}catch(x){}
+if(!$("cvMsg").value)$("cvMsg").value=DEF;
+CV.forEach(function(i){$(i).addEventListener("input",cvBuild)});
+var ILCE={"Adalar":[40.876,29.09,["Kaşıkadası","Burgazada","Maden","Nizam","Heybeliada","Kınalıada","Balıkçı Adası","Demokrasi ve Özgürlük Adası","Sedef Adası","Sivri Ada"]],"Arnavutköy":[41.185,28.739,["Bolluca","Hicret","Mavigöl","Boyalık","Deliklikaya","Dursunköy","Hastane","Ömerli","Sazlıbosna","Yeşilbayır","Haraççı","Karlıbayır","İmrahor","Baklalı","Balaban","Hacımaşlı","Karaburun","Tayakadın","Yassıören","Yeniköy","Adnan Menderes","Çilingir","Fatih","Mareşal Fevzi Çakmak","Mehmet Akif Ersoy","Taşoluk","Anadolu","Arnavutköy Merkez","Durusu","Hadımköy","İslambey","Mustafa Kemal Paşa","Nenehatun","Terkos","Yavuz Selim","Yunus Emre","Atatürk","Boğazköy İstiklal"]],"Ataşehir":[40.9923,29.1244,["Aşıkveysel","Atatürk","İnönü","Mevlana","Mimar Sinan","Yenişehir","Barbaros","Ferhatpaşa","İçerenköy","Kayışdağı","Küçükbakkalköy","Mustafa Kemal","Esatpaşa","Fetih","Örnek","Yeni Çamlıca","Yeni Sahra"]],"Avcılar":[40.9798,28.7214,["Ambarlı","Cihangir","Denizköşkler","Merkez","Mustafa Kemal Paşa","Firuzköy","Tahtakale","Gümüşpala","Üniversite","Yeşilkent"]],"Bağcılar":[41.039,28.856,["100. Yıl","Çınar","Fevzi Çakmak","Göztepe","Merkez","Sancaktepe","Yavuz Selim","Yenigün","Yenimahalle","Barbaros","İnönü","Kazım Karabekir","Yıldıztepe","Demirkapı","15 Temmuz","Güneşli","Bağlar","Hürriyet","Fatih","Kemalpaşa","Kirazlı","Mahmutbey"]],"Bahçelievler":[41.002,28.859,["Cumhuriyet","Çobançeşme","Fevzi Çakmak","Hürriyet","Kocasinan Merkez","Bahçelievler","Siyavuşpaşa","Soğanlı","Şirinevler","Yenibosna Merkez","Zafer"]],"Bakırköy":[40.981,28.872,["Ataköy 1. Kısım","Ataköy 2-5-6. Kısım","Ataköy 3-4-11. Kısım","Ataköy 7-8-9-10. Kısım","Cevizlik","Sakızağacı","Yenimahalle","Basınköy","Şenlikköy","Kartaltepe","Osmaniye","Yeşilköy","Yeşilköy Sb","Yeşilyurt","Zeytinlik","Zuhuratbaba"]],"Başakşehir":[41.093,28.802,["Bahçeşehir 1. Kısım","Bahçeşehir 2. Kısım","Başak","Başakşehir","Altınşehir","Güvercintepe","İkitelli OSB","Kayabaşı","Şahintepe","Ziya Gökalp","Şamlar"]],"Bayrampaşa":[41.034,28.901,["Altıntepsi","Terazidere","Vatan","İsmet Paşa","Kartaltepe","Muratpaşa","Orta","Yenidoğan","Cevatpaşa","Kocatepe","Yıldırım"]],"Beşiktaş":[41.042,29.007,["Abbasağa","Cihannüma","Sinanpaşa","Akat","Arnavutköy","Galatasaray Adası","Kuruçeşme","Balmumcu","Dikilitaş","Gayrettepe","Yıldız","Bebek","Etiler","Kültür","Levazım","Nisbetiye","Ulus","Konaklar","Levent","Muradiye","Türkali","Vişnezade","Mecidiye","Ortaköy"]],"Beykoz":[41.123,29.1,["Anadolu Hisarı","Kanlıca","Kavacık","Gümüşsuyu","Merkez","Ortaçeşme","Tokatköy","Yeni Mahalle","Baklacı","Çengeldere","Çiftlik","Fatih","Yavuz Selim","Çubuklu","Rüzgarlıbahçe","Göksu","Göztepe","Akbaba","Alibahadır","Anadolufeneri","Bozhane","Cumhuriyet","Dereseki","Elmalı","Göllü","Görele","İshaklı","Kaynarca","Kılıçlı","Mahmutşevketpaşa","Öğümce","Örnekköy","Paşamandıra","Polonezköy","Poyrazköy","Riva","Zerzavatçı","Acarlar","Çiğdem","İncirköy","Paşabahçe","Soğuksu","Anadolu Kavağı","Çamlıbahçe","Yalıköy"]],"Beylikdüzü":[41.001,28.642,["Adnan Kahveci","Dereağzı","Gürpınar","Barış","Büyükşehir","Cumhuriyet","Kavaklı","Sahil","Beylikdüzü OSB","Marmara","Yakuplu"]],"Beyoğlu":[41.037,28.977,["Arap Cami","Bereketzade","Emekyemez","Şahkulu","Cihangir","Firuzağa","Katip Mustafa Çelebi","Kılıçali Paşa","Kuloğlu","Pürtelaş Hasan Efendi","Tomtom","Bostan","Bülbül","Çukur","Hüseyinağa","Kalyoncu Kulluğu","Kamer Hatun","Sururi Mehmet Efendi","Şehit Muhtar","Çatma Mescit","Evliya Çelebi","Fetihtepe","Halıcıoğlu","Keçeci Piri","Örnektepe","Piri Paşa","Sütlüce","Asmalı Mescit","Ömer Avni","Kemankeş Karamustafa Paşa","Müeyyedzade","Bedrettin","Camiikebir","Hacıahmet","İstiklal","Kadımehmet Efendi","Kaptanpaşa","Kulaksız","Küçük Piyale","Piyalepaşa","Yahya Kahya","Hacımimi","Müeyyetzade","Gümüşsuyu","Kocatepe","Yenişehir"]],"Büyükçekmece":[41.02,28.585,["19 Mayıs","Alkent 2000","Atatürk","Cumhuriyet","Çakmaklı","Dizdariye","Fatih","Karaağaç","Pınartepe","Yenimahalle","Celaliye","Kamiloba","Bahçelievler","Güzelce","Kumburgaz","Mimaroba","Sinanoba","Ekinoba","Mimar Sinan Merkez","Murat Çeşme","Ahmediye","Hürriyet","Türkoba","Ulus"]],"Çatalca":[41.143,28.46,["Atatürk","Fatih","Çakıl","Ferhatpaşa","Ferhatpaşa Sb","İzzettin","Kaleiçi","Ovayenice","Örcünlü","Çiftlikköy","Karacaköy Merkez","Akalan","Aydınlar","Başak","Belgrat","Celepköy","Çanakça","Dağyenice","Elbasan","Gökçeali","Gümüşpınar","Hallaçlı","Hisarbeyli","İhsaniye","İnceğiz","Kabakça","Kalfa","Karamandere","Kestanelik","Kızılcaali","Oklalı","Ormanlı","Örencik","Subaşı","Yalıköy","Yaylacık","Yazlık","Bahşayiş","Muratbey Merkez","Nakkaş"]],"Çekmeköy":[41.033,29.175,["Alemdağ","Çatalmeşe","Ekşioğlu","Nişantepe","Çamlık","Hamidiye","Mehmet Akif","Merkez","Mimar Sinan","Hüseyinli","Koçullu","Reşadiye","Sırapınar","Ömerli","Aydınlar","Cumhuriyet","Güngören","Kirazlıdere","Soğukpınar","Sultançiftliği","Taşdelen"]],"Esenler":[41.043,28.876,["Birlik","Havaalanı","Çifte Havuzlar","Davutpaşa","Fevzi Çakmak","Kemer","Menderes","Mimar Sinan","Namık Kemal","Nine Hatun","Yavuz Selim","Fatih","Kazım Karabekir","Tuna","15 Temmuz","Oruçreis","Turgut Reis"]],"Esenyurt":[41.029,28.673,[["Akçaburgaz",41.069,28.635],"Akevler","Akşemseddin","Ardıçlı","Aşık Veysel",["Atatürk",41.037,28.629],"Bağlarçeşme","Balıkyolu",["Barbaros Hayrettin Paşa",41.017,28.64],["Battalgazi",41.044,28.653],["Cumhuriyet",41.016,28.647],"Çınar","Esenkent",["Fatih",41.03,28.676],"Gökevler","Hürriyet","İncirtepe","İnönü",["Koza",41.061,28.667],"Mehmet Akif Ersoy","Mehterçeşme","Mevlana",["Namık Kemal",41.012,28.68],"Necip Fazıl Kısakürek",["Orhan Gazi",41.075,28.647],["Osmangazi",41.052,28.64],"Örnek",["Pınar",41.039,28.66],"Piri Reis","Saadetdere",["Selahaddin Eyyubi",41.056,28.656],"Sultaniye","Süleymaniye","Şehitler",["Talatpaşa",41.024,28.671],"Turgut Özal","Üçevler","Yenikent","Yeşilkent","Yunus Emre",["Zafer",41.015,28.68],["Güzelyurt",41.01,28.67],"İstiklal"]],"Eyüpsultan":[41.048,28.934,["Alibeyköy","Emniyettepe","Güzeltepe","Akşemsettin","Çırçır","Ağaçlı","Defterdar","Düğmeciler","Esentepe","İslambey","Merkez","Nişancı","Sakarya","Silahtarağa","Göktürk Merkez","Mimar Sinan","Mithatpaşa","Akpınar","Çiftalan","Işıklar","İhsaniye","Odayeri","Pirinççi","Rami Cuma","Rami Yeni","Topçular","Karadolap","Yeşilpınar"]],"Fatih":[41.019,28.949,["Akşemsettin","İskenderpaşa","Aksaray","Molla Gürani","Topkapı","Beyazıt","Emin Sinan","Mimar Hayrettin","Şehsuvar Bey","Şehremini","Alemdar","Hoca Paşa","Rüstem Paşa","Cerrahpaşa","Karagümrük","Atikali","Ayvansaray","Balat","Derviş Ali","Ali Kuşçu","Hırka-i Şerif","Zeyrek","Haseki Sultan","Yedikule","Mevlanakapı","Seyyid Ömer","Koca Mustafapaşa","Silivrikapı","Sümbül Efendi","Katip Kasım","Mesih Paşa","Mimar Kemalettin","Muhsine Hatun","Nişanca","Saraç İshak","Cibali","Yavuz Sultan Selim","Molla Fenari","Sururi","Taya Hatun","Hobyar","Binbirdirek","Cankurtaran","Küçük Ayasofya","Sultan Ahmet","Mercan","Süleymaniye","Tahtakale","Balabanağa","Demirtaş","Hacı Kadın","Hoca Gıyasettin","Kalenderhane","Kemal Paşa","Mollahüsrev","Sarıdemir","Yavuz Sinan","Molla Hüsrev"]],"Gaziosmanpaşa":[41.064,28.915,["Fevzi Çakmak","Karayolları","Mevlana","Bağlarbaşı","Merkez","Sarıgöl","Kazım Karabekir","Barbaros Hayrettinpaşa","Hürriyet","Karadeniz","Şemsipaşa","Yeni Mahalle","Karlıtepe","Pazariçi","Yenidoğan","Yıldıztabya"]],"Güngören":[41.022,28.872,["Abdurrahman Nafiz Gürman","Akıncılar","Güven","Mareşal Çakmak","Güneştepe","Merkez","Haznedar","Mehmet Nesih Özmen","Seyitnizam","Gençosman","Sanayi","Tozkoparan"]],"Kadıköy":[40.991,29.027,["19 Mayıs","Acıbadem","Osmanağa","Rasimpaşa","Bostancı","Caddebostan","Caferağa","Göztepe","Eğitim","Erenköy","Fenerbahçe","Feneryolu","Zühtüpaşa","Dumlupınar","Fikirtepe","Hasanpaşa","Koşuyolu","Kozyatağı","Merdivenköy","Sahrayı Cedit","Suadiye"]],"Kağıthane":[41.08,28.973,["Çağlayan","Hürriyet","Çeliktepe","Gültepe","Harmantepe","Ortabayır","Telsizler","Yahya Kemal","Hamidiye","Gürsel","Mehmet Akif Ersoy","Merkez","Nurtepe","Talatpaşa","Seyrantepe","Yeşilce","Emniyet Evleri","Sultan Selim","Şirintepe"]],"Kartal":[40.907,29.187,["Orhantepe","Esentepe","Karlıktepe","Cevizli","Atalar","Kordonboyu","Petroliş","Yukarı","Gümüşpınar","Orta","Soğanlık Yeni","Çavuşoğlu","Topselvi","Yalı","Yunus","Uğur Mumcu","Cumhuriyet","Hürriyet","Yakacık Çarşı","Yakacık Yeni"]],"Küçükçekmece":[41.0,28.78,["Cennet","Yeni Mahalle","Atakent","Atatürk","Halkalı Merkez","İstasyon","Mehmet Akif","Küçükçekmece İkitelli OSB","Cumhuriyet","Fatih","Kanarya","Yarımburgaz","Beşyol","Fevzi Çakmak","Gültepe","İnönü","Kartaltepe","Kemalpaşa","Söğütlü Çeşme","Sultan Murat","Tevfik Bey","Yeşilova"]],"Maltepe":[40.935,29.131,["Feyzullah","Aydınevler","Başıbüyük","Fındıklı","Cevizli","Yalı","Esenkent","Büyükbakkalköy","Gülensu","Gülsuyu","Altayçeşme","Çınar","İdealtepe","Altıntepe","Küçükyalı","Bağlarbaşı","Girne","Zümrütevler"]],"Pendik":[40.876,29.233,["Bahçelievler","Sapan Bağları","Yeni","Yeşilbağlar","Çamçeşme","Esenler","Fevzi Çakmak","Kavakpınar","Batı","Doğu","Kaynarca","Çınardere","Dumlupınar","Orta","Velibaba","Ahmet Yesevi","Esenyalı","Fatih","Güzelyalı","Orhangazi","Ballıca","Emirli","Göçbeyli","Kurna","Kurtdoğmuş","Güllü Bağlar","Ramazanoğlu","Sanayi","Şeyhli","Ertuğrul Gazi","Sülüntepe","Yayalar","Çamlık","Harmandere","Kurtköy","Yenişehir"]],"Sancaktepe":[41.003,29.231,["Paşaköy","Abdurrahmangazi","Akpınar","Eyüp Sultan","Fatih","Osmangazi","Veysel Karani","Atatürk","Emek","İnönü","Kemal Türkler","Meclis","Sarıgazi","Hilal","Merve","Mevlana","Safa","Yenidoğan","Yunus Emre"]],"Sarıyer":[41.167,29.057,["Bahçeköy Kemer","Bahçeköy Merkez","Bahçeköy Yeni","Büyükdere","Çayırbaşı","Kazım Karabekir Paşa","Kocataş","Ptt Evleri","Emirgan","Reşitpaşa","İstinye","Pınar","Poligon","Demirciköy","Garipçe","Gümüşdere","Kısırkaya","Kumköy","Rumelifeneri","Uskumruköy","Zekeriyaköy","Ayazağa","Huzur","Maslak","Baltalimanı","Fatih Sultan Mehmet","Rumeli Hisarı","Maden","Rumeli Kavağı","Sarıyer Merkez","Yeni","Cumhuriyet","Çamlıtepe","Darüşşafaka","Ferahevler","Kireçburnu","Tarabya","Yeniköy"]],"Şile":[41.175,29.613,["Ağva Merkez","Ağaçdere","Ahmetli","Akçakese","Alacalı","Avcıkoru","Bıçkıdere","Bozgoca","Bucaklı","Çataklı","Çayırbaşı","Çelebi","Çengilli","Darlık","Değirmençayırı","Doğancılı","Erenler","Esenceli","Geredeli","Göçe","Gökmaşlı","Göksu","Hacıllı","Hasanlı","İmrendere","İmrenli","İsaköy","Kabakoz","Kadıköy","Kalem","Karabeyli","Karacaköy","Karakiraz","Karamandere","Kervansaray","Kızılca","Korucu","Kömürlük","Kurna","Meşrutiyet","Oruçoğlu","Osmanköy","Ovacık","Sahilköy","Satmazlı","Sofular","Soğullu","Sortullu","Şuayipli","Teke","Ulupelit","Üvezli","Yaka","Yaylalı","Yazımanayır","Yeniköy","Yeşilvadi","Balibey","Çavuş","Hacı Kasım","Kumbaba","Kurfallı","Şile Adaları"]],"Silivri":[41.074,28.248,["Büyük Çavuşlu","Balaban","Sancaktepe","Yolçatı","Fevzipaşa","İsmetpaşa","Gümüşyaka","Kavaklı","Akören","Bekirli","Beyciler","Büyük Kılıçlı","Büyük Sinekli","Çayırdere","Çeltik","Danamandıra","Fener","Kurfallı","Sayalar","Seymen","Kadıköy","Ortaköy","Selimpaşa","Alibey","Alipaşa","Cumhuriyet","Fatih","Gazitepe","Hürriyet","Küçük Kılıçlı","Küçük Sinekli","Mimar Sinan","Piri Mehmet Paşa","Semizkumlar","Yeni"]],"Şişli":[41.06,28.987,["19 Mayıs","Bozkurt","Eskişehir","Cumhuriyet","Duatepe","Paşa","Harbiye","Esentepe","Feriköy","Yayla","Fulya","Gülbahar","Halide Edip Adıvar","İnönü","İzzet Paşa","Kuştepe","Mecidiyeköy","Meşrutiyet","Halaskargazi","Teşvikiye","Fetihtepe","Halil Rıfat Paşa","Kaptan Paşa","Mahmut Şevket Paşa","Merkez","Ergenekon"]],"Sultanbeyli":[40.96,29.268,["Abdurrahmangazi","Fatih","Hasanpaşa","Mehmet Akif","Adil","Battalgazi","Mimar Sinan","Akşemsettin","Hamidiye","Necip Fazıl","Orhangazi","Yavuz Selim","Ahmet Yesevi","Mecidiye","Turgut Reis"]],"Sultangazi":[41.107,28.868,["Cebeci","Habibler","İsmetpaşa","Malkoçoğlu","Eski Habipler","50. Yıl","Cumhuriyet","Esentepe","Sultançiftliği","Uğur Mumcu","Yayla","75. Yıl","Gazi","Yunus Emre","Zübeyde Hanım"]],"Tuzla":[40.816,29.3,["Akfırat","Tepeören","Aydınlı","Aydınlı Sb","Aydıntepe","İçmeler","İstasyon","Aydınlı - Birlik OSB","Aydınlı - İstanbul Ay OSB","Aydınlı - KOSB","Cami","Hayırsız Adası","Koçun Adası","Tepeören OSB","Mimar Sinan","Şifa","Anadolu","Deri OSB","Fatih","Mescit","Orhanlı","Orta","Postane","Evliya Çelebi","Yayla"]],"Ümraniye":[41.016,29.124,["Adem Yavuz","Aşağı Dudullu","Cemil Meriç","Huzur","Parseller","Armağanevler","Atakent","İstiklal","Atatürk","Tantavi","Çakmak","Çamlık","Finanskent","Saray","Site","Yenişehir","Dudullu OSB","Esenevler","Esenkent","Esenşehir","Madenler","Necip Fazıl","Ihlamurkuyu","Elmalıkent","Hekimbaşı","Kazım Karabekir","Dumlupınar","Fatih Sultan Mehmet","İnkılap","Namık Kemal","Topağacı","Yamanevler","Mehmet Akif","Şerifali","Tatlısu","Tepeüstü","Altınşehir","Yukarı Dudullu"]],"Üsküdar":[41.023,29.015,["Acıbadem","Altunizade","Barbaros","İcadiye","Murat Reis","Selami Ali","Valide-i Atik","Bahçelievler","Beylerbeyi","Burhaniye","Küplüce","Bulgurlu","Cumhuriyet","Ferah","Kısıklı","Küçük Çamlıca","Çengelköy","Güzeltepe","Kirazlıtepe","Mehmet Akif Ersoy","Ahmediye","Yavuztürk","Kandilli","Kuleli","Küçüksu","Kuzguncuk","Aziz Mahmut Hüdayi","Mimar Sinan","Salacak","Sultantepe","Zeynep Kamil","Selimiye","Ünalan"]],"Zeytinburnu":[41.005,28.904,["Beştelsiz","Gökalp","Kazlıçeşme","Telsiz","Yenidoğan","Çırpıcı","Nuripaşa","Sümer","Veliefendi","Yeşiltepe","Maltepe","Merkezefendi","Seyitnizam"]]};
+var is=$("ilce"),ms=$("mah");
+function trc(a,b){return a.localeCompare(b,"tr")}
+function mn(m){return typeof m==="string"?m:m[0]}
+Object.keys(ILCE).sort(trc).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k+", İstanbul";is.insertBefore(o,is.querySelector('option[value="__diger"]'))});
+function fillMah(){ms.innerHTML="";var il=is.value,o=document.createElement("option");o.value="";
+if(il&&ILCE[il]){o.textContent="Tüm "+il+" (ilçe merkezi)";ms.appendChild(o);ms.disabled=false;
+ILCE[il][2].map(function(m,i){return[mn(m),i]}).sort(function(x,y){return trc(x[0],y[0])}).forEach(function(r){var p=document.createElement("option");p.value=r[1];p.textContent=r[0]+" Mah.";ms.appendChild(p)})}
+else{o.textContent=il==="__diger"?"Elle yazdığın yer için mahalle listesi yok":"Önce ilçe seç";ms.appendChild(o);ms.disabled=true}}
+function applyLoc(){var il=is.value,st=$("status"),ci=$("city");locHint="";
+if(il==="__diger"){ci.hidden=false;pos=null;st.textContent="Şehir veya ilçeyi yaz; konum izni verirsen 8 km hesaplanır."}
+else if(il&&ILCE[il]){ci.hidden=true;var D=ILCE[il],m=ms.value!==""?D[2][+ms.value]:null,exact=m&&typeof m!=="string";
+ci.value=il+", İstanbul";
+pos={lat:(exact?m[1]:D[0]).toFixed(5),lng:(exact?m[2]:D[1]).toFixed(5)};
+if(m&&!exact)locHint=m+" Mah. "+il;
+st.textContent=exact?m[0]+" merkezine göre 8 km hesaplanıyor (yaklaşık konum).":(m?m+" Mah. seçildi; mahalle konumu bilinmediği için "+il+" ilçe merkezine göre 8 km hesaplanıyor.":il+" ilçe merkezine göre 8 km hesaplanıyor (yaklaşık konum).")}
+else{ci.hidden=true;ci.value="";pos=null;st.textContent=""}
+try{localStorage.setItem("isradari-ilce",il);localStorage.setItem("isradari-mah2",ms.value)}catch(x){}
+render()}
+is.onchange=function(){$("koor").value="";fillMah();applyLoc()};
+ms.onchange=function(){$("koor").value="";applyLoc()};
+$("koor").oninput=function(){var m=this.value.match(/(-?\d{1,3}(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:[.,]\d+)?)/),st=$("status");
+if(!m){if(!this.value.trim()){applyLoc()}else{st.textContent="Koordinat okunamadı. Örnek: 41.03228, 28.62684"}return}
+var la=parseFloat(m[1].replace(",",".")),lo=parseFloat(m[2].replace(",","."));
+if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180){st.textContent="Koordinat geçersiz. Örnek: 41.03228, 28.62684";return}
+pos={lat:la.toFixed(5),lng:lo.toFixed(5)};$("ilce").value="";fillMah();$("city").hidden=true;$("city").value="";locHint="";
+st.textContent="Koordinata göre 8 km hesaplanıyor.";render()};
+try{var si=localStorage.getItem("isradari-ilce");if(si&&(ILCE[si]||si==="__diger")){is.value=si;fillMah();if(si==="__diger"){var sc=localStorage.getItem("isradari-city");if(sc)$("city").value=sc}else{var sm=localStorage.getItem("isradari-mah2");if(sm!==null&&sm!==""&&ILCE[si][2][+sm]!==undefined)ms.value=sm}applyLoc()}}catch(x){}
+cvBuild();
+buildList();
+function mapBtn(){$("mapT").textContent=mapOn?"Haritayı gizle":"Haritayı göster"}
+$("mapT").onclick=function(){mapOn=!mapOn;try{localStorage.setItem("isradari-map",mapOn?"1":"0")}catch(x){}mapKey="#";mapBtn();drawMap()};
+mapBtn();
+var _r=render;render=function(){_r();renderFirms();drawMap()};
+render();
+function setTema(t){document.documentElement.setAttribute("data-theme",t);$("tema").textContent=t==="dark"?"☀ Gündüz":"☾ Gece";try{localStorage.setItem("isradari-tema",t)}catch(x){}drawMap()}
+var tm="dark";try{tm=localStorage.getItem("isradari-tema")||"dark"}catch(x){}
+setTema(tm);
+$("tema").onclick=function(){setTema(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")};
+(function(){
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var cv=document.createElement("canvas");cv.id="rain";cv.setAttribute("aria-hidden","true");document.body.insertBefore(cv,document.body.firstChild);
+var cx=cv.getContext("2d"),fs=16,drops=[],last=0;
+function size(){cv.width=innerWidth;cv.height=innerHeight;drops=[];for(var i=0;i<Math.ceil(cv.width/fs);i++)drops[i]=-Math.floor(Math.random()*40)}
+size();addEventListener("resize",size);
+function tick(t){requestAnimationFrame(tick);if(t-last<55)return;last=t;
+cx.globalCompositeOperation="destination-out";cx.fillStyle="rgba(0,0,0,.14)";cx.fillRect(0,0,cv.width,cv.height);
+cx.globalCompositeOperation="source-over";cx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--crease").trim()||"#1a9a55";cx.font="bold 15px monospace";
+for(var i=0;i<drops.length;i++){if(drops[i]>=0)cx.fillText(Math.random()<.5?"1":"0",i*fs,drops[i]*fs);if(drops[i]*fs>cv.height&&Math.random()>.97)drops[i]=0;drops[i]++}}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
